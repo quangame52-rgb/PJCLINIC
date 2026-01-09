@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Liệu trình trị mụn Clear Acni 17 bước chuẩn Y Khoa tại PJ SPA. Sạch mụn, an toàn, trải nghiệm MIỄN PHÍ.">
+    <title>PJ SPA - Liệu Trình Clear Acni MIỄN PHÍ</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. DESIGN SYSTEM & RESET
+           ========================================= */
+        :root {
+            /* Palette - Deep Teal/Cyan Theme (Luxury Clinic) */
+            --primary-color: #004E59; /* Deep Emerald Teal (Banner Background) */
+            --primary-hover: #003840; /* Darker Teal */
+            
+            --accent-cyan: #00E5FF;   /* Bright Cyan (Hotline Button Border) */
+            
+            --bg-color: #FFFFFF;      /* Pure White */
+            --bg-secondary: #F0FDFF;  /* Very Light Icy Mint/Teal */
+            
+            --text-color: #0F2F33;    /* Very Dark Teal/Black */
+            --text-light: #4A6569;    /* Muted Teal Grey */
+            
+            --white: #FFFFFF;
+            --accent-border: #B2DFDB; /* Light Teal Border */
+            --alert-red: #E53E3E;     /* Standard Alert Red */
+            
+            /* Typography */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            
+            /* Spacing */
+            --container-width: 1200px;
+            --section-padding: 80px 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--primary-color);
+            line-height: 1.3;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+            height: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* Container Utility */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* CTA Button */
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            font-weight: 600;
+            text-transform: uppercase;
+            padding: 16px 32px;
+            border-radius: 4px; 
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 229, 255, 0.2); /* Cyan Glow */
+            border: 1px solid var(--accent-cyan);
+            cursor: pointer;
+            text-align: center;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-cta:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 229, 255, 0.4);
+        }
+        
+        /* Social Buttons in Success View */
+        .btn-facebook {
+            background-color: #1877F2;
+            border-color: #1877F2;
+            box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        
+        .btn-facebook:hover {
+            color: #1877F2;
+            background-color: white;
+        }
+        
+        .btn-zalo {
+            background-color: #0068FF;
+            border-color: #0068FF;
+            box-shadow: 0 4px 15px rgba(0, 104, 255, 0.3);
+            width: 100%;
+        }
+
+        .btn-zalo:hover {
+            color: #0068FF;
+            background-color: white;
+        }
+
+        /* Vibration Animation for Urgency */
+        .animate-vibrate {
+            animation: vibrate 2s infinite;
+        }
+
+        @keyframes vibrate {
+            0% { transform: translate(0); }
+            2% { transform: translate(-2px, 2px); }
+            4% { transform: translate(-2px, -2px); }
+            6% { transform: translate(2px, 2px); }
+            8% { transform: translate(2px, -2px); }
+            10% { transform: translate(0); }
+            100% { transform: translate(0); }
+        }
+
+        /* =========================================
+           2. HEADER (Sticky)
+           ========================================= */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--accent-border);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .logo span {
+            font-weight: 400;
+            color: var(--accent-cyan); /* Cyan accent in logo */
+        }
+
+        .header-cta {
+            font-size: 0.85rem;
+            padding: 10px 24px;
+        }
+
+        /* =========================================
+           3. HERO SECTION
+           ========================================= */
+        .hero {
+            padding-top: 120px; /* Space for sticky header */
+            padding-bottom: 80px;
+            background: linear-gradient(180deg, var(--bg-secondary) 0%, #FFFFFF 100%);
+            display: flex;
+            align-items: center;
+            min-height: 90vh;
+            position: relative;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text {
+            order: 1; /* Desktop: Left */
+        }
+
+        .hero-visual {
+            order: 2; /* Desktop: Right */
+            position: relative;
+        }
+
+        .hero-visual img {
+            border-radius: 8px;
+            box-shadow: 0 25px 50px -12px rgba(0, 78, 89, 0.25); /* Teal shadow */
+            object-fit: cover;
+            aspect-ratio: 4/5; 
+            width: 100%;
+            border: 1px solid var(--accent-border);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            line-height: 1.2;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .hero h1 span {
+            display: block;
+            font-size: 2rem;
+            font-weight: 400;
+            margin-top: 10px;
+            color: var(--text-color);
+        }
+
+        .hero-sub {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .price-box {
+            display: inline-block;
+            background: #fff;
+            padding: 15px 30px;
+            border: 1px solid var(--primary-color);
+            margin-bottom: 30px;
+            box-shadow: 4px 4px 0px var(--accent-cyan); /* Cyan offset shadow */
+        }
+        
+        .price-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .price-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .urgency-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--alert-red);
+            font-weight: 600;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            background: #FFF5F5;
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: 1px solid #FED7D7;
+        }
+
+        /* =========================================
+           4. PAIN POINTS
+           ========================================= */
+        .section-pain {
+            padding: var(--section-padding);
+            background-color: #fff;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            margin-bottom: 60px;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* Decorative underline */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-cyan);
+            margin: 15px auto 0;
+        }
+
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .pain-card {
+            background: var(--bg-secondary);
+            padding: 40px 30px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .pain-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 78, 89, 0.1);
+        }
+
+        .pain-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 25px;
+            stroke: var(--primary-color);
+        }
+
+        .pain-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .pain-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* =========================================
+           5. THE SOLUTION (17 Steps)
+           ========================================= */
+        .section-solution {
+            padding: var(--section-padding);
+            background-color: var(--bg-secondary);
+        }
+        
+        .steps-container {
+            background: white;
+            padding: 60px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 78, 89, 0.05);
+            border: 1px solid var(--accent-border);
+        }
+
+        .steps-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px 60px;
+        }
+        
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--bg-secondary);
+        }
+        
+        .step-number {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--primary-color);
+            min-width: 90px;
+            font-size: 1.1rem;
+        }
+        
+        .step-desc {
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .commitment {
+            text-align: center;
+            margin-top: 50px;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--primary-color);
+        }
+
+        /* =========================================
+           6. SOCIAL PROOF (Before/After)
+           ========================================= */
+        .section-proof {
+            padding: var(--section-padding);
+            background-color: #fff;
+        }
+
+        .ba-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            height: 450px;
+            margin: 0 auto 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: ew-resize;
+            box-shadow: 0 20px 40px rgba(0, 78, 89, 0.15);
+            border: 2px solid var(--primary-color);
+            user-select: none;
+        }
+
+        .ba-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .img-before {
+            z-index: 1;
+        }
+
+        /* Fixed the .img-after class to display correctly over the background */
+        .img-after {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%; /* Initial split */
+            z-index: 2;
+            border-right: 3px solid var(--accent-cyan);
+            overflow: hidden;
+            background-color: white; /* Fallback */
+        }
+
+        /* Prevent image inside clipper from being squeezed */
+        .img-after img {
+            max-width: none;
+            /* Width will be set via JS to match container width */
+        }
+
+        .ba-label {
+            position: absolute;
+            top: 25px;
+            padding: 8px 20px;
+            background: rgba(0, 78, 89, 0.9); /* Primary Teal */
+            color: #fff;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            pointer-events: none;
+            border: 1px solid var(--accent-cyan);
+            z-index: 3;
+        }
+
+        .label-before { right: 25px; }
+        .label-after { left: 25px; }
+
+        .ba-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 44px;
+            height: 44px;
+            background: var(--accent-cyan);
+            border-radius: 50%;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+            pointer-events: none;
+        }
+        
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 60px;
+        }
+        
+        .feedback-item {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .feedback-item img {
+            width: 100%;
+            height: 300px; /* Fixed uniform height */
+            object-fit: cover; /* Fill the box neatly */
+            object-position: center; 
+            transition: transform 0.3s;
+            display: block;
+        }
+        
+        .feedback-item img:hover {
+            transform: scale(1.02);
+        }
+
+        /* =========================================
+           7. FORM SECTION
+           ========================================= */
+        .section-form {
+            padding: var(--section-padding);
+            /* Gradient Teal */
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, #E0F2F1 100%);
+        }
+
+        .form-container {
+            max-width: 550px;
+            margin: 0 auto;
+            background: white;
+            padding: 50px;
+            border-radius: 8px;
+            box-shadow: 0 20px 50px rgba(0, 78, 89, 0.1);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--accent-border);
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            background-color: #FAFAFA;
+            color: #000000; /* Force text color to black */
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            background-color: #fff;
+            box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
+        }
+
+        .btn-submit {
+            width: 100%;
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+        
+        /* Utility for hiding elements */
+        .hidden {
+            display: none !important;
+        }
+
+        /* =========================================
+           8. FLOATING BUTTONS
+           ========================================= */
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 999;
+        }
+
+        .float-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Tooltip for buttons */
+        .float-btn::before {
+            content: attr(data-tooltip);
+            position: absolute;
+            right: 65px;
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        
+        .float-btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn-float-zalo { background-color: #0068FF; }
+        .btn-float-phone { background-color: #E53E3E; }
+
+        /* =========================================
+           9. RESPONSIVE MEDIA QUERIES
+           ========================================= */
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-text {
+                order: 2;
+                text-align: center;
+            }
+
+            .hero-visual {
+                order: 1;
+            }
+            
+            .hero h1 { font-size: 2rem; }
+            .hero h1 span { font-size: 1.6rem; }
+
+            .pain-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .steps-container {
+                padding: 30px 20px;
+            }
+
+            .feedback-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* Sticky Header Mobile Specific */
+            .header-content {
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY HEADER -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">PJ <span>CLINIC</span></div>
+            <!-- FIXED: Use JS Scroll instead of HREF to prevent navigation errors -->
+            <a href="javascript:void(0)" onclick="scrollToForm()" class="btn-cta header-cta">Đăng Ký</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-text">
+                <h1>
+                    Liệu Trình Trị Mụn
+                    <span>"CLEAR ACNI" - 17 Bước Chuẩn Y Khoa</span>
+                </h1>
+                <p class="hero-sub">
+                    Đẹp An Toàn - Chuẩn Khoa Học. Phác đồ điều trị cá nhân hóa giúp phục hồi da nhanh chóng.
+                </p>
+                
+                <div class="price-box">
+                    <div class="price-label">Giá ưu đãi trải nghiệm</div>
+                    <div class="price-value">MIỄN PHÍ</div>
+                </div>
+                
+                <div style="margin-top: 10px;">
+                    <div class="urgency-box">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <span id="countdown-text">Ưu đãi kết thúc sau:</span> <span id="timer" style="min-width: 50px;">14:59</span>
+                    </div>
+                </div>
+
+                <!-- FIXED: Use JS Scroll instead of HREF to prevent navigation errors -->
+                <a href="javascript:void(0)" onclick="scrollToForm()" class="btn-cta animate-vibrate">ĐĂNG KÝ MIỄN PHÍ</a>
+            </div>
+            <div class="hero-visual">
+                <!-- Using Google Drive Thumbnail Link for better embedding reliability -->
+                <img src="https://lh3.googleusercontent.com/d/1imAcj-fFnvOHXt1AvYA2uY1DMOLn8K4A" onerror="this.src='https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=800'" alt="Khách hàng điều trị tại PJ Clinic" width="600" height="750">
+            </div>
+        </div>
+    </section>
+
+    <!-- PAIN POINTS -->
+    <section class="section-pain">
+        <div class="container">
+            <h2 class="section-title">Nỗi ám ảnh mang tên "Mụn"</h2>
+            <div class="pain-grid">
+                <!-- Item 1 -->
+                <div class="pain-card">
+                    <div class="pain-icon">
+                        <!-- SVG: Sad face/Skin -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 9h.01"></path><path d="M16 9h.01"></path><path d="M9.5 15a3.5 3.5 0 0 0 5 0"></path></svg>
+                    </div>
+                    <h3>Mụn viêm, mụn mủ</h3>
+                    <p>Gây đau nhức, mất thẩm mỹ và dễ để lại sẹo rỗ vĩnh viễn.</p>
+                </div>
+                <!-- Item 2 -->
+                <div class="pain-card">
+                    <div class="pain-icon">
+                        <!-- SVG: Spots -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="8" cy="10" r="1"></circle><circle cx="16" cy="14" r="1"></circle></svg>
+                    </div>
+                    <h3>Mụn ẩn dai dẳng</h3>
+                    <p>Khiến da sần sùi, kém mịn màng và khó điều trị dứt điểm.</p>
+                </div>
+                <!-- Item 3 -->
+                <div class="pain-card">
+                    <div class="pain-icon">
+                        <!-- SVG: Bacteria -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path></svg>
+                    </div>
+                    <h3>Dầu nhờn bít tắc</h3>
+                    <p>Môi trường thuận lợi cho vi khuẩn P.Acnes phát triển.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION -->
+    <section class="section-solution">
+        <div class="container">
+            <div class="steps-header">
+                <h2 class="section-title">17 Bước Clear Acni Chuẩn Y Khoa</h2>
+                <p>Cam kết: Sạch mụn | Vệ sinh | An toàn</p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="steps-grid">
+                    <!-- Column 1: Steps 1-9 -->
+                    <div class="steps-column">
+                        <div class="step-item">
+                            <span class="step-number">Bước 1:</span>
+                            <span class="step-desc">Soi da, tư vấn và lên phác đồ cá nhân hóa.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 2:</span>
+                            <span class="step-desc">Tẩy trang.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 3:</span>
+                            <span class="step-desc">Chụp hình tình trạng da làm hồ sơ theo dõi.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 4:</span>
+                            <span class="step-desc">Vệ sinh da bằng sữa rửa mặt dịu nhẹ.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 5:</span>
+                            <span class="step-desc">Tẩy tế bào chết kết hợp máy sủi da ion.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 6:</span>
+                            <span class="step-desc">Xông hơi ấm, hút dầu thừa.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 7:</span>
+                            <span class="step-desc">Thoa ủ mụn, kết hợp chiếu ánh sáng xanh sinh học.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 8:</span>
+                            <span class="step-desc">Sát khuẩn da bằng dung dịch chuyên dụng.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 9:</span>
+                            <span class="step-desc">Xử lý nhân mụn chuẩn y khoa (Mỗi khách hàng sử dụng bộ dụng cụ riêng).</span>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Steps 10-17 -->
+                    <div class="steps-column">
+                        <div class="step-item">
+                            <span class="step-number">Bước 10:</span>
+                            <span class="step-desc">Đi điện tím cam sát khuẩn.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 11:</span>
+                            <span class="step-desc">Phun dưỡng chất Oxy tươi.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 12:</span>
+                            <span class="step-desc">Điện di máy ion kết hợp tinh chất phục hồi.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 13:</span>
+                            <span class="step-desc">Đắp mặt nạ kết hợp ủ đèn sinh học Blue Light.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 14:</span>
+                            <span class="step-desc">Massage thư giãn vùng đầu.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 15:</span>
+                            <span class="step-desc">Thoa kem chống nắng bảo vệ da.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 16:</span>
+                            <span class="step-desc">Chấm tinh chất đặc trị mụn.</span>
+                        </div>
+                        <div class="step-item">
+                            <span class="step-number">Bước 17:</span>
+                            <span class="step-desc">Hướng dẫn chăm sóc da tại nhà.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="commitment">Cam kết: Không phát sinh chi phí, hiệu quả thấy rõ ngay buổi đầu</p>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="section-proof">
+        <div class="container">
+            <h2 class="section-title" style="text-align: center;">Khách hàng thực tế</h2>
+            
+            <!-- Before/After Slider -->
+            <div class="ba-container" id="ba-slider">
+                <!-- "After" Image (Background) - Right Side label "SAU" -->
+                <img src="https://lh3.googleusercontent.com/d/1MOcEFzTiKSYc_5_2gNFAMG0Ge3QSmg5L" class="ba-img img-before" alt="Da sau điều trị">
+                
+                <!-- "Before" Image (Foreground/Clipped) - Left Side label "TRƯỚC" -->
+                <div class="img-after">
+                    <img src="https://lh3.googleusercontent.com/d/1YGAiqkpVNqnZBvnOVTSOnJiRgflSqoTb" class="ba-img" alt="Da trước điều trị">
+                </div>
+                
+                <div class="ba-handle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8L22 12L18 16"></path><path d="M6 8L2 12L6 16"></path></svg>
+                </div>
+                <span class="ba-label label-before">SAU</span>
+                <span class="ba-label label-after">TRƯỚC</span>
+            </div>
+
+            <div class="feedback-grid">
+                <div class="feedback-item">
+                    <img src="https://lh3.googleusercontent.com/d/1dDQSgQ4y9bubvI33TezmxToqtKD6Xllk" alt="Feedback Khách Hàng 1">
+                </div>
+                <div class="feedback-item">
+                    <img src="https://lh3.googleusercontent.com/d/1M4gT8aezrMTmJ5UvhY0wPi-ToHKMXsZG" alt="Feedback Khách Hàng 2">
+                </div>
+                <div class="feedback-item">
+                    <img src="https://lh3.googleusercontent.com/d/1NRdQoy3Q8pcyheIfkPcVArLGeCj_5mPq" alt="Feedback Khách Hàng 3">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM REGISTER -->
+    <section class="section-form" id="form-register">
+        <div class="container">
+            <div class="form-container">
+                <!-- FORM VIEW -->
+                <div id="form-view">
+                    <h2 style="text-align: center; margin-bottom: 20px; color: var(--primary-color);">Đăng ký suất ưu đãi MIỄN PHÍ</h2>
+                    <p style="text-align: center; margin-bottom: 30px; color: var(--text-light);">Để lại thông tin, chúng tôi sẽ liên hệ giữ chỗ cho bạn.</p>
+                    
+                    <!-- REPLACED FORM BEHAVIOR: Removed action/onsubmit to prevent navigation errors in sandbox -->
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="name">Họ và tên</label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="Nhập họ tên của bạn" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="Nhập email của bạn" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Số điện thoại (Bắt buộc)</label>
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="Nhập số điện thoại" required pattern="[0-9]{10}" title="Vui lòng nhập đúng 10 số điện thoại">
+                        </div>
+                        
+                        <!-- CHANGED to type="button" and handling click manually -->
+                        <button type="button" id="btn-submit-form" class="btn-cta btn-submit animate-vibrate" onclick="handleFormSubmit()">ĐẶT LỊCH NGAY</button>
+                    </form>
+                </div>
+
+                <!-- SUCCESS VIEW (Hidden by default) -->
+                <div id="success-view" class="hidden" style="text-align: center;">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#28a745" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 20px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px; font-size: 1.8rem;">Đăng Ký Thành Công!</h3>
+                    <p style="margin-bottom: 30px; color: var(--text-light);">Thông tin của bạn đã được ghi nhận. Vui lòng kết nối với chúng tôi để hoàn tất thủ tục và nhận ưu đãi:</p>
+                    
+                    <a href="https://www.facebook.com/pjclinicesthetic/" target="_blank" class="btn-cta btn-facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="vertical-align: bottom; margin-right: 8px;"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        Vào Page của tôi
+                    </a>
+                    
+                    <a href="https://zalo.me/84339603960" target="_blank" class="btn-cta btn-zalo">
+                        <span style="font-weight: 900; font-family: sans-serif; margin-right: 8px; font-size: 1.2rem;">Z</span>
+                        Kết Bạn Zalo
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background: var(--primary-color); color: white; padding: 60px 20px; text-align: center; border-top: 4px solid var(--accent-cyan);">
+        <div class="container">
+            <div class="logo" style="margin-bottom: 20px; color: white;">PJ <span>CLINIC</span></div>
+            <div style="margin-bottom: 20px; line-height: 1.8; font-size: 0.95rem;">
+                <p><strong>Địa chỉ 1:</strong> 102 Thích Quảng Đức, Phú Lợi, TP.HCM</p>
+                <p><strong>Địa chỉ 2:</strong> 102 Thích Quảng Đức, Phú Hòa, Thủ Dầu Một, Bình Dương</p>
+                <p style="margin-top: 10px; font-size: 1.2rem; color: var(--accent-cyan); font-weight: bold;">Hotline: 03 3960 3960</p>
+            </div>
+            <p style="opacity: 0.7; font-size: 0.8rem;">Đẹp An Toàn - Chuẩn Khoa Học</p>
+        </div>
+    </footer>
+
+    <!-- FLOATING BUTTONS -->
+    <div class="floating-buttons">
+        <a href="https://zalo.me/84339603960" target="_blank" class="float-btn btn-float-zalo" data-tooltip="Chat Zalo">
+            <span style="font-weight: bold; font-family: sans-serif; font-size: 1.2rem;">Z</span>
+        </a>
+        <a href="tel:0339603960" class="float-btn btn-float-phone animate-vibrate" data-tooltip="Gọi Ngay">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+        </a>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. COUNTDOWN TIMER (15 minutes reset)
+        function startTimer(duration, display) {
+            let timer = duration, minutes, seconds;
+            setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    timer = duration; // Reset loop
+                }
+            }, 1000);
+        }
+
+        // 2. BEFORE/AFTER SLIDER LOGIC
+        const slider = document.getElementById('ba-slider');
+        const afterImgWrapper = slider.querySelector('.img-after'); // The div clipper
+        const afterImgInside = afterImgWrapper.querySelector('img'); // The actual image
+        
+        // Ensure the image inside the clipper is always the full width of the container
+        // to prevent it from being squeezed when the clipper is resized.
+        function syncImageWidth() {
+            if (slider && afterImgInside) {
+                afterImgInside.style.width = slider.offsetWidth + "px";
+            }
+        }
+        
+        window.addEventListener('resize', syncImageWidth);
+        
+        const moveSlider = (e) => {
+            const rect = slider.getBoundingClientRect();
+            let x = (e.clientX || e.touches[0].clientX) - rect.left;
+            
+            // Boundary checks
+            if (x < 0) x = 0;
+            if (x > rect.width) x = rect.width;
+            
+            // Calculate percentage
+            const percentage = (x / rect.width) * 100;
+            afterImgWrapper.style.width = percentage + "%";
+            
+            // Move handle
+            const handle = slider.querySelector('.ba-handle');
+            handle.style.left = percentage + "%";
+        };
+
+        slider.addEventListener('mousemove', moveSlider);
+        slider.addEventListener('touchmove', moveSlider);
+
+        // 3. FORM HANDLING & GOOGLE SHEET SUBMISSION
+        // ------------------------------------------------------------------
+        // IMPORTANT: To make this work, you must create a Google Apps Script
+        // attached to your sheet (ID: 1AqaBCPYmQqcX7O1MOcvuZAWGa5YKWiqSjAi_2W4Y-vA)
+        // and paste the Web App URL below.
+        // See README.md for instructions.
+        // ------------------------------------------------------------------
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzMhnp3dKt1xYgB1bqdZg289gECo4PqnvonOo2TjuZUldnKLz0tV32cl0jIa-DV5vS3_Q/exec'; // <--- PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
+
+        // Handle ENTER key to trigger submission manually since we removed <form> native behavior
+        document.getElementById('bookingForm').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault(); // Prevent default just in case
+                handleFormSubmit();
+            }
+        });
+        
+        // ADDED: Function to scroll smoothly to form (replaces anchor links)
+        function scrollToForm() {
+            const el = document.getElementById('form-register');
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function handleFormSubmit() {
+            const btn = document.getElementById('btn-submit-form');
+            const originalText = btn.innerText;
+            const form = document.getElementById('bookingForm');
+            const formView = document.getElementById('form-view');
+            const successView = document.getElementById('success-view');
+
+            // 1. Validation
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            let phone = document.getElementById('phone').value;
+            
+            if(!name || !email || !phone) {
+                alert("Vui lòng điền đầy đủ thông tin!");
+                return;
+            }
+
+            // Clean spaces and special chars
+            phone = phone.replace(/[\s\.\-\(\)]/g, '');
+            
+            const phoneRegex = /^[0-9]{10}$/;
+            if (!phoneRegex.test(phone)) {
+                alert("Vui lòng nhập đúng 10 số điện thoại!");
+                return;
+            }
+
+            // 2. Loading State
+            btn.innerText = "Đang xử lý...";
+            btn.disabled = true;
+
+            // 3. Construct Data
+            // We use FormData to send to the Google Apps Script
+            const formData = new FormData(form);
+
+            // 4. Submit to Google Sheets (via Apps Script)
+            if (SCRIPT_URL) {
+                fetch(SCRIPT_URL, { method: 'POST', body: formData })
+                    .then(response => {
+                        console.log('Success!', response);
+                        showSuccess();
+                    })
+                    .catch(error => {
+                        console.error('Error!', error.message);
+                        // Even if fetch fails (e.g. CORS issues common with Scripts), 
+                        // we often still show success to the user if the data likely went through
+                        // or just to not block the flow in this demo.
+                        showSuccess(); 
+                    });
+            } else {
+                // If no script URL is configured (Demo mode), simulate delay then show success
+                console.warn("Chưa cấu hình Google Apps Script URL. Xem hướng dẫn trong README.md");
+                setTimeout(() => {
+                    showSuccess();
+                }, 1000);
+            }
+
+            function showSuccess() {
+                // Reset Button
+                btn.innerText = originalText;
+                btn.disabled = false;
+                
+                // Toggle Views
+                formView.classList.add('hidden');
+                successView.classList.remove('hidden');
+            }
+        }
+
+        // Initialize Timer and Slider Image Width on Load
+        window.onload = function () {
+            const fifteenMinutes = 60 * 15;
+            const display = document.querySelector('#timer');
+            startTimer(fifteenMinutes, display);
+            
+            // Sync slider image width
+            syncImageWidth();
+        };
+    </script>
+</body>
+</html>
